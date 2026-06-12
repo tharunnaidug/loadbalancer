@@ -1,70 +1,383 @@
-# Getting Started with Create React App
+# 🚀 Load Balancer Simulator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A real-time Load Balancer Simulator built using Node.js Express.js React Socket.IO and Recharts.
 
-## Available Scripts
+This project demonstrates how incoming traffic can be distributed across multiple backend servers using different load balancing algorithms. The simulator provides a live dashboard that visualizes server activity response times active connections queue statistics and overall system performance.
 
-In the project directory, you can run:
+Developed as part of a Computer Networks academic project to understand traffic management and load balancing concepts used in modern distributed systems.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# 📌 Project Overview
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Modern web applications receive a large number of requests from users. Sending all requests to a single server can lead to slow response times server overload and service failures.
 
-### `npm test`
+A load balancer solves this problem by distributing incoming requests among multiple servers.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+This project simulates that process and provides real-time monitoring of how requests are routed and processed.
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# ✨ Features
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Load Balancing Algorithms
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* Round Robin
+* Least Connections
 
-### `npm run eject`
+## Monitoring Features
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+* Real-time Dashboard
+* Active Connection Tracking
+* Response Time Monitoring
+* Queue Length Monitoring
+* Average Waiting Time Tracking
+* Request Statistics
+* Server Health Monitoring
+* Traffic Generation Control
+* Request Logs
+* Algorithm Switching
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Dashboard Metrics
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+* Global Average Response Time
+* Generated Requests
+* Completed Requests
+* Dropped Requests
+* Queue Length
+* Average Waiting Time
+* Active Connections Per Server
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+# 🏗️ System Architecture
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```text
+Client
+   |
+   V
+Load Balancer
+   |
+   +---- Server 1
+   |
+   +---- Server 2
+   |
+   +---- Server 3
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The Load Balancer receives incoming requests and routes them to one of the available servers based on the selected algorithm.
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# 🔄 Load Balancing Algorithms
 
-### Analyzing the Bundle Size
+## Round Robin
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Requests are distributed sequentially among all available servers.
 
-### Making a Progressive Web App
+Example:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```text
+Request 1 → Server 1
+Request 2 → Server 2
+Request 3 → Server 3
+Request 4 → Server 1
+```
 
-### Advanced Configuration
+### Advantages
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+* Simple to implement
+* Equal request distribution
 
-### Deployment
+### Limitation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+* Does not consider server load or response time
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Least Connections
+
+Requests are routed to the server with the lowest number of active connections.
+
+### Advantages
+
+* Better resource utilization
+* Adapts to server workload
+* Improved performance under varying server speeds
+
+### Limitation
+
+* Slightly more complex than Round Robin
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
+
+* React.js
+* Socket.IO Client
+* Recharts
+
+## Backend
+
+* Node.js
+* Express.js
+* Socket.IO
+
+---
+
+# 📂 Project Structure
+
+```text
+Load-Balancer/
+│
+├── frontend/
+│   ├── src/
+│   └── public/
+│
+├── backend/
+│   ├── load-balancer/
+│   ├── server1/
+│   ├── server2/
+│   └── server3/
+│
+└── README.md
+```
+
+---
+
+# ⚙️ Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/tharunnaidug/loadbalancer.git
+
+cd loadbalancer
+```
+
+---
+
+## Install Backend Dependencies
+
+```bash
+cd backend
+
+npm install
+```
+
+Install dependencies inside all backend folders if required.
+
+---
+
+## Install Frontend Dependencies
+
+```bash
+cd frontend
+
+npm install
+```
+
+---
+
+# ▶️ Running the Project
+
+## Start Backend Servers
+
+Open separate terminals.
+
+### Server 1
+
+```bash
+cd backend/server1
+
+npm start
+```
+
+### Server 2
+
+```bash
+cd backend/server2
+
+npm start
+```
+
+### Server 3
+
+```bash
+cd backend/server3
+
+npm start
+```
+
+### Load Balancer
+
+```bash
+cd backend/load-balancer
+
+npm start
+```
+
+---
+
+## Start Frontend
+
+```bash
+cd frontend
+
+npm start
+```
+
+Application will run at:
+
+```text
+http://localhost:3000
+```
+
+---
+
+# 📊 Dashboard Features
+
+The dashboard provides:
+
+* Real-time request monitoring
+* Server health status
+* Active connections per server
+* Request distribution visualization
+* Response time graphs
+* Queue statistics
+* Traffic generation controls
+* Request logs
+* Algorithm switching
+
+---
+
+# 🧪 Performance Testing
+
+The simulator was tested under the same traffic conditions using both algorithms.
+
+| Metric                | Round Robin | Least Connections |
+| --------------------- | ----------- | ----------------- |
+| Average Response Time | 774.71 ms   | 729.90 ms         |
+| Generated Requests    | 157         | 177               |
+| Completed Requests    | 143         | 168               |
+| Dropped Requests      | 14          | 9                 |
+| Average Waiting Time  | 8441.94 ms  | 5775.16 ms        |
+
+---
+
+# 📈 Analysis
+
+### Response Time Improvement
+
+Least Connections reduced average response time by:
+
+```text
+774.71 - 729.90 = 44.81 ms
+```
+
+### More Requests Processed
+
+Least Connections completed:
+
+```text
+168 - 143 = 25
+```
+
+more requests than Round Robin.
+
+### Reduced Request Drops
+
+Dropped requests reduced from:
+
+```text
+14 → 9
+```
+
+which shows better utilization of available servers.
+
+### Lower Waiting Time
+
+Average waiting time reduced from:
+
+```text
+8441.94 ms
+```
+
+to:
+
+```text
+5775.16 ms
+```
+
+This indicates that requests spent less time waiting before being processed.
+
+---
+
+# 📋 Observations
+
+* Round Robin distributes requests equally without considering server load.
+* Least Connections considers current server workload before routing requests.
+* Faster servers naturally receive more traffic under Least Connections.
+* Least Connections achieved better throughput.
+* Least Connections reduced waiting time and dropped requests.
+* Least Connections provided better overall performance under heavy traffic.
+
+---
+
+# 🎯 Learning Outcomes
+
+This project helped in understanding:
+
+* Load Balancing
+* Client Server Architecture
+* Request Routing
+* Traffic Distribution
+* Throughput
+* Latency
+* Congestion Handling
+* Queue Management
+* Server Health Monitoring
+* Real-time Communication using WebSockets
+
+---
+
+# 🚀 Future Improvements
+
+* Weighted Round Robin
+* IP Hash Routing
+* Sticky Sessions
+* Docker Deployment
+* Redis Integration
+* Database Logging
+* Cloud Deployment
+* Advanced Analytics Dashboard
+
+---
+
+# 🏆 Conclusion
+
+The Load Balancer Simulator successfully demonstrates how incoming traffic can be distributed across multiple servers using different load balancing techniques.
+
+The implementation of Round Robin and Least Connections algorithms provides a practical understanding of traffic management in distributed systems.
+
+Performance testing showed that Least Connections achieved lower response times fewer dropped requests and lower waiting times compared to Round Robin under the same workload.
+
+The project demonstrates important Computer Networks concepts such as load balancing queue management traffic distribution throughput latency and server monitoring while providing a real-time visualization of system behavior.
+
+---
+
+# 👨‍💻 Author
+
+Tarun G
+
+Master of Computer Applications (MCA)
+
+BMS College of Engineering
+
+---
+
+# 📜 License
+
+This project is developed for educational and learning purposes.
